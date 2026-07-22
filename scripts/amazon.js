@@ -1,6 +1,7 @@
-import { cart } from './cart.js';
+import { cart, addToCart } from './cart.js';
 import { products } from '../data/products.js';
 import { formatCruncy } from './utils/money.js';
+
 let productsHtml = '';
 
 products.forEach((product) => {
@@ -27,7 +28,7 @@ products.forEach((product) => {
       </div>
 
       <div class="product-price">
-        $${formatCruncy(product.priceCents )}
+        $${formatCruncy(product.priceCents)}
       </div>
 
       <div class="product-quantity-container">
@@ -52,52 +53,17 @@ products.forEach((product) => {
         Added
       </div>
 
-      <button class="add-to-cart-button
-      button-primary js-add-button"
-      data-product-id="${product.id}">
+      <button
+        class="add-to-cart-button button-primary js-add-button"
+        data-product-id="${product.id}">
         Add to Cart
       </button>
 
     </div>
   `;
-
 });
 
-
-document.querySelector('.js-products-grid')
-  .innerHTML = productsHtml;
-
-
-
-function addToCart(productId) {
-
-  let matchingItem;
-
-  cart.forEach((item) => {
-
-    if (productId === item.productId) {
-      matchingItem = item;
-    }
-
-  });
-
-
-  if (matchingItem) {
-
-    matchingItem.quantity += 1;
-
-  } else {
-
-    cart.push({
-      productId: productId,
-      quantity: 1
-    });
-
-  }
-
-}
-
-
+document.querySelector('.js-products-grid').innerHTML = productsHtml;
 
 document.querySelectorAll('.js-add-button')
   .forEach((button) => {
@@ -109,6 +75,7 @@ document.querySelectorAll('.js-add-button')
       addToCart(productId);
 
       console.log('Added Product');
+      console.log('Product ID:', productId);
 
       let cartQuantity = 0;
 
@@ -118,10 +85,8 @@ document.querySelectorAll('.js-add-button')
 
       document.querySelector('.js-cart-quantity')
         .innerHTML = cartQuantity;
-
     });
 
   });
- 
 
 console.log('MISSION STARTED');

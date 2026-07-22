@@ -1,4 +1,4 @@
-import { cart, removefromCart } from './cart.js';
+import { cart, removeFromCart } from './cart.js';
 import { products } from '../data/products.js';
 import {formatCruncy} from './utils/money.js'
 let cartSummaryHTML = '';
@@ -52,7 +52,7 @@ cart.forEach((cartItem) => {
             </span>
 
             <span class="delete-quantity-link link-primary js-delete-link"
-             data-product-id = ${matchingItem.id}>
+             data-product-id = "${matchingItem.id}">
               Delete
             </span>
           </div>
@@ -126,13 +126,10 @@ cart.forEach((cartItem) => {
   .forEach((link) => {
   link.addEventListener('click',()=> {
     const productId = link.dataset.productId;
-    removefromCart(productId);
+    removeFromCart(productId);
      const container = document.querySelector(
     `.js-cart-item-container-${productId}`
   );
       container.remove();
-  })
-
- 
-
-  })
+  });
+ });
