@@ -64,6 +64,6 @@ export function updateDeliveryOption(productId,deliveryOptionId){
       matchingItem = item;
     }
   });
-  matchingItem.deliveryOptionId = deliveryOptionId;
+  matchingItem.deliveryOptionsId = deliveryOptionId;
   saveToStorage();
 }
