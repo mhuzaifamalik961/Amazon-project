@@ -1,4 +1,4 @@
-import { cart, removeFromCart } from './cart.js';
+import { cart, removeFromCart, updateDeliveryOption } from './cart.js';
 import { products } from '../data/products.js';
 import {formatCruncy} from './utils/money.js';
 import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
@@ -119,7 +119,9 @@ let html = '';
     : `$${formatCruncy(deliveryoption.priceCents)} -`;
    const isChecked = deliveryoption.id === cartItem.deliveryOptionId;
 
-   html += `<div class="delivery-option">
+   html += `<div class="delivery-option js-delivery-option"
+            data-product-id= "${matchingItem.id}"
+            data-delivery-option-id = "${deliveryOptionId}">
             <input type="radio"
             ${isChecked ? 'checked' : ''}
               class="delivery-option-input"
@@ -153,3 +155,10 @@ let html = '';
   });
  });
  
+document.querySelectorAll('.js-delivery-option')
+.forEach((element) => {
+  element.addEventListener('click', () => {
+    const {productId, deliveryOptionId} = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId)
+  })
+})
