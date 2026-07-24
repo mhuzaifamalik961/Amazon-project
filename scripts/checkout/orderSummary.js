@@ -1,10 +1,10 @@
 import { cart, removeFromCart, updateDeliveryOption }
   from '../cart.js';
 
-import { products }
+import { products, getProduct }
   from '../../data/products.js';
 
-import { deliveryoptions }
+import { deliveryoptions, getdeliveryOption }
   from '../../data/deliveryoptions.js';
 
 import { formatCruncy }
@@ -25,25 +25,13 @@ console.log(deliveryDate);
 
         const productId = cartItem.productId;
 
-        let matchingItem;
+        const matchingItem = getProduct(productId);
 
-        products.forEach((product) => {
-
-          if (product.id === productId) {
-            matchingItem = product;
-          }
-
-        });
 
         const deliveryOptionId = cartItem.deliveryOptionsId;
 
-        let deliveryoption;
+        const deliveryoption = getdeliveryOption(deliveryOptionId);
 
-        deliveryoptions.forEach ((option) => {
-          if (option.id === deliveryOptionId){
-            deliveryoption = option;
-          }
-        });
         const todayDate = dayjs();
         const deliveryDay = todayDate.add(
           deliveryoption.Deliverydays,
