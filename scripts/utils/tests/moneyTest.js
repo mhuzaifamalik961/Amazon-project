@@ -1,6 +1,6 @@
 import { formatCruncy } from '../money.js';
 
-console.log('test suit : format cruncy')
+console.log('test suit : format cruncyj')
 
 console.log('convert Cents into Dollars')
 
