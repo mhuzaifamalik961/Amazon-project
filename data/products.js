@@ -40,10 +40,12 @@ export function getProduct(productId){
       "apparel"
     ]
   },);
- product1.id = '';
- product1.image = '';
+ 
+ /* class Cloth extends products{
 
- console.log(product1);
+  }
+  const tshirt = new Clothing();
+*/
 
 export const products = [
   {
