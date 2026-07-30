@@ -1,94 +1,97 @@
-import { products } from '../data/products.js';
+import { products,loadProducts } from '../data/products.js';
 import { cart, addToCart } from './cart.js';
 import { formatCruncy } from './utils/money.js';
 import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
-let productsHtml = '';
+loadProducts(renderProductsGrid);
+function renderProductsGrid() {
 
-products.forEach((product) => {
+  let productsHtml = '';
 
-  productsHtml += `
-    <div class="product-container">
+  products.forEach((product) => {
 
-      <div class="product-image-container">
-        <img class="product-image"
-          src="${product.image}">
-      </div>
+    productsHtml += `
+      <div class="product-container">
 
-      <div class="product-name limit-text-to-2-lines">
-        ${product.name}
-      </div>
-
-      <div class="product-rating-container">
-        <img class="product-rating-stars"
-          src="data/ratings/rating-${product.rating.stars * 10}.png">
-
-        <div class="product-rating-count link-primary">
-          ${product.rating.count}
+        <div class="product-image-container">
+          <img class="product-image"
+            src="${product.image}">
         </div>
+
+        <div class="product-name limit-text-to-2-lines">
+          ${product.name}
+        </div>
+
+        <div class="product-rating-container">
+          <img class="product-rating-stars"
+            src="data/ratings/rating-${product.rating.stars * 10}.png">
+
+          <div class="product-rating-count link-primary">
+            ${product.rating.count}
+          </div>
+        </div>
+
+        <div class="product-price">
+          $${formatCruncy(product.priceCents)}
+        </div>
+
+        <div class="product-quantity-container">
+          <select>
+            <option selected value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+
+        <div class="product-spacer"></div>
+
+        <div class="added-to-cart">
+          <img src="images/icons/checkmark.png">
+          Added
+        </div>
+
+        <button
+          class="add-to-cart-button button-primary js-add-button"
+          data-product-id="${product.id}">
+          Add to Cart
+        </button>
+
       </div>
-
-      <div class="product-price">
-        $${formatCruncy(product.priceCents)}
-      </div>
-
-      <div class="product-quantity-container">
-        <select>
-          <option selected value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-          <option value="8">8</option>
-          <option value="9">9</option>
-          <option value="10">10</option>
-        </select>
-      </div>
-
-      <div class="product-spacer"></div>
-
-      <div class="added-to-cart">
-        <img src="images/icons/checkmark.png">
-        Added
-      </div>
-
-      <button
-        class="add-to-cart-button button-primary js-add-button"
-        data-product-id="${product.id}">
-        Add to Cart
-      </button>
-
-    </div>
-  `;
-});
-
-document.querySelector('.js-products-grid').innerHTML = productsHtml;
-
-document.querySelectorAll('.js-add-button')
-  .forEach((button) => {
-
-    button.addEventListener('click', () => {
-
-      const productId = button.dataset.productId;
-
-      addToCart(productId);
-
-      console.log('Added Product');
-      console.log('Product ID:', productId);
-
-      let cartQuantity = 0;
-
-      cart.forEach((item) => {
-        cartQuantity += item.quantity;
-      });
-
-      document.querySelector('.js-cart-quantity')
-        .innerHTML = cartQuantity;
-    });
-
+    `;
   });
 
-console.log('MISSION STARTED');
+  document.querySelector('.js-products-grid').innerHTML = productsHtml;
+
+  document.querySelectorAll('.js-add-button')
+    .forEach((button) => {
+
+      button.addEventListener('click', () => {
+
+        const productId = button.dataset.productId;
+
+        addToCart(productId);
+
+        console.log('Added Product');
+        console.log('Product ID:', productId);
+
+        let cartQuantity = 0;
+
+        cart.forEach((item) => {
+          cartQuantity += item.quantity;
+        });
+
+        document.querySelector('.js-cart-quantity')
+          .innerHTML = cartQuantity;
+      });
+
+    });
+
+  console.log('MISSION STARTED')};
