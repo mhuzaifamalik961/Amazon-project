@@ -2,7 +2,7 @@ import { cart } from "../cart.js";
 import { getProduct } from "../../data/products.js";
 import { getdeliveryOption } from "../../data/deliveryoptions.js";
 import { formatCruncy } from "../utils/money.js";
-
+import { addOrder } from "../../data/orders.js";
 
 export function renderPaymentSummary() {
   let productPriceCents = 0;
@@ -66,10 +66,12 @@ export function renderPaymentSummary() {
       </div>
     </div>
 
-    <button class="place-order-button button-primary">
+    <button class="place-order-button button-primary 
+    js-place-order">
       Place your order
     </button>
   `;
+
 
   document.querySelector(".js-payment-summary").innerHTML =
     paymentSummaryHTML;
@@ -77,4 +79,32 @@ export function renderPaymentSummary() {
     console.log(typeof productPriceCents, productPriceCents);
 console.log(typeof shippingPriceCents, shippingPriceCents);
 console.log(typeof totalBeforeTaxCents, totalBeforeTaxCents);
+
+ document.querySelector('.js-place-order')
+  .addEventListener('click', async () => {
+     try{
+ const response = await fetch(
+      'https://supersimplebackend.dev/orders',
+      {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify({
+          cart: cart
+        })
+      }
+    );
+
+    const order = await response.json();
+    
+   addOrder(order);
+     }
+     catch (error)
+     {
+      console.log("unexpected error , please try again later")
+      
+     }
+   window.location.href = 'orders.html'; 
+  });
 }

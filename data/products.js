@@ -61,6 +61,8 @@ return new product (productDetails)
       console.log('load products');
 
   })
+
+  
   return promise;
  } 
  /*
